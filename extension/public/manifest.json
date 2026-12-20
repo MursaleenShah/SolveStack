@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SolveStack",
+  "version": "1.0.0",
+  "description": "Your AI-powered Leetcode Coding assistant",
+
+  "action": {
+    "default_popup": "index.html"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting","storage"],
+  "host_permissions": ["https://leetcode.com/*","http://localhost:5000/*"],
+  "content_scripts": [
+    {
+      "matches":["https://leetcode.com/problems/*"],
+      "js":["content.js"],
+      "run_at":"document_idle"
+    }
+  ]
+}
